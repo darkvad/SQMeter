@@ -14,7 +14,7 @@ namespace SQM
     bool BME280Sensor::begin()
     {
         Logger::info(TAG, "Initializing BME280 sensor");
-
+        delay(1000);
         if (!sensor->begin(I2C_ADDRESS))
         {
             Logger::error(TAG, "Failed to initialize BME280");
