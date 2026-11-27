@@ -28,11 +28,11 @@ def build_web_ui(*args, **kwargs):
     node_modules = web_dir / 'node_modules'
     if not node_modules.exists():
         print("📦 Installing npm dependencies...")
-        subprocess.run(['npm', 'install'], cwd=web_dir, check=True)
+        subprocess.run(['npm.cmd', 'install'], cwd=web_dir, check=True)
     
     # Build the UI
     print("⚙️  Compiling TypeScript and bundling...")
-    result = subprocess.run(['npm', 'run', 'build'], cwd=web_dir, check=True)
+    result = subprocess.run(['npm.cmd', 'run', 'build'], cwd=web_dir, check=True)
     
     # Pack the build into the data folder: text files gzipped, demo-only
     # files left out (tools/ui/pack_data.py, coding standard SIZE-02).
